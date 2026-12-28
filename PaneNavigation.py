@@ -2,15 +2,15 @@ import sublime
 import sublime_plugin
 
 
-class PaneNavigationCommand(sublime_plugin.TextCommand):
+class PaneNavigationCommand(sublime_plugin.WindowCommand):
     """
     Cycle through to next/previous pane in a window with multiple panes,
 
     @param direction: 1 to navigate to next pane, -1 to navigate to
                         previous pane
     """
-    def run(self, view, direction):
-        window = self.view.window()
+    def run(self, direction):
+        window = self.window
         num_panes = window.num_groups()
         active_pane = window.active_group()
         window.focus_group((active_pane + direction) % num_panes)
